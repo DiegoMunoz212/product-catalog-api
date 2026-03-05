@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: product-catalog-api
+
+  # Configuración de PostgreSQL
+  datasource:
+    url: jdbc:postgresql://localhost:5432/catalogdb
+    username: catalog_user
+    password: catalog_pass
+    driver-class-name: org.postgresql.Driver
+
+  # Configuración de JPA/Hibernate
+  jpa:
+    hibernate:
+      # create-drop = crea las tablas al iniciar y las borra al apagar
+      # Útil en desarrollo, en producción se usa "none" o "validate"
+      ddl-auto: create-drop
+    show-sql: true  # Muestra las consultas SQL en la consola (útil para aprender)
+    properties:
+      hibernate:
+        format_sql: true  # Formatea el SQL para que sea legible
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Configuración de Redis
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  # Configuración de Cache
+  cache:
+    type: redis
+    redis:
+      time-to-live: 300000  # 5 minutos en milisegundos
+
+# Puerto de la aplicación
+server:
+  port: 8080
+
+# Actuator - endpoints de monitoreo
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+
